@@ -33,6 +33,7 @@ import {
   GoldenButterfly,
   CentralParkPavilion,
   EventMiniScene,
+  HeirloomCardArt,
 } from './PatrikaArt';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -616,10 +617,7 @@ export default function MaharajaPatrika({ entered = true, musicPlaying, onToggle
                   transition={{ duration: 0.48, ease: EASE }}
                   className={`absolute inset-0 flex cursor-pointer select-none flex-col items-center overflow-hidden rounded-2xl border-2 border-[#C59B38] p-3 text-center shadow-[0_22px_45px_-14px_rgba(75,16,24,0.42)] ${card.bg}`}
                 >
-                  <div className="relative h-40 w-full overflow-hidden rounded-xl border border-[#FFE299]/60">
-                    <img src={card.img} alt={card.alt} className="h-full w-full object-cover" />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
-                  </div>
+                  <HeirloomCardArt kind={card.id} />
                   <div className="flex flex-1 flex-col items-center justify-center px-3 py-2.5">
                     <p className={`text-[9px] font-bold uppercase tracking-[0.22em] ${card.accent}`}>
                       {card.kicker}

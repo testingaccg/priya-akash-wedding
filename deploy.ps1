@@ -13,23 +13,24 @@ if (-not (Test-Path ".git")) {
   git init -b main
 }
 
+$remotes = @(git remote)
 if ($RemoteUrl -ne "") {
-  $existing = git remote get-url origin 2>$null
-  if ($LASTEXITCODE -eq 0 -and $existing) {
+  if ($remotes -contains "origin") {
     git remote set-url origin $RemoteUrl
   } else {
     git remote add origin $RemoteUrl
   }
+  $remotes = @(git remote)
 }
 
-$origin = git remote get-url origin 2>$null
-if ($LASTEXITCODE -ne 0 -or -not $origin) {
+if (-not ($remotes -contains "origin")) {
   Write-Host ""
   Write-Host "No Git remote 'origin' configured yet!" -ForegroundColor Yellow
   Write-Host "First create an empty repo on GitHub (e.g. priya-akash-wedding), then run:" -ForegroundColor White
   Write-Host "  .\deploy.ps1 -RemoteUrl https://github.com/<USERNAME>/<REPO>.git" -ForegroundColor Cyan
   exit 1
 }
+$origin = git remote get-url origin
 
 Write-Host "Building production bundle..." -ForegroundColor Cyan
 npm run build

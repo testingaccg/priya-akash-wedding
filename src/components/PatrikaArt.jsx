@@ -572,6 +572,148 @@ export function EventMiniScene({ kind = 'baraat', className = 'h-12 w-12' }) {
 }
 
 /**
+ * Bespoke full-scene Heirloom Deck Card Illustrations (replaces placeholder photos
+ * with finished royal heritage vector craft strictly locked to our Maharaja Patrika palette).
+ */
+export function HeirloomCardArt({ kind = 'bride' }) {
+  if (kind === 'bride') {
+    return (
+      <div className="relative h-40 w-full overflow-hidden rounded-xl border border-[#C59B38] bg-gradient-to-b from-[#4B1018] via-[#6E1B1B] to-[#9E2D20] shadow-inner">
+        <svg viewBox="0 0 280 156" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
+          {/* Soft rotating golden halo */}
+          <motion.g
+            animate={{ rotate: 360 }}
+            transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
+            style={{ originX: '140px', originY: '82px' }}
+            opacity="0.22"
+          >
+            <circle cx="140" cy="82" r="58" stroke="#FFE299" strokeWidth="0.9" strokeDasharray="2 5" />
+            {Array.from({ length: 12 }).map((_, i) => (
+              <path
+                key={i}
+                d="M140 20 Q146 38 140 50 Q134 38 140 20 Z"
+                stroke="#FFE299"
+                strokeWidth="0.9"
+                transform={`rotate(${i * 30} 140 82)`}
+              />
+            ))}
+          </motion.g>
+          {/* Scalloped inner Jaipur arch */}
+          <path d="M56 156 V66 Q140 12 224 66 V156" fill="none" stroke="#FFE299" strokeWidth="1.2" opacity="0.55" />
+          {/* Hanging bridal Jhumka earrings left & right */}
+          {[88, 192].map((jx) => (
+            <g key={jx} transform={`translate(${jx}, 58)`}>
+              <line x1="0" y1="-26" x2="0" y2="-4" stroke="#FFE299" strokeWidth="0.9" opacity="0.85" />
+              <circle cx="0" cy="-2" r="4.5" fill="#FFE299" stroke="#4B1018" strokeWidth="0.8" />
+              <circle cx="0" cy="-2" r="1.8" fill="#9E2D20" />
+              <path d="M-8 10 Q0 -2 8 10 Z" fill="#F2D178" stroke="#FFE299" strokeWidth="0.8" />
+              {[-6, -2, 2, 6].map((px) => (
+                <circle key={px} cx={px} cy="12.5" r="1.3" fill="#FFFBF0" />
+              ))}
+            </g>
+          ))}
+          {/* Center Royal Blooming Lotus */}
+          <g transform="translate(140, 96)">
+            <path d="M0 -42 C12 -22, 12 -4, 0 8 C-12 -4, -12 -22, 0 -42 Z" fill="#FFF5DE" stroke="#FFE299" strokeWidth="1.2" />
+            <path d="M0 8 C-26 2, -32 -18, -24 -32 C-10 -22, -4 -8, 0 8 Z" fill="#F29F18" stroke="#FFE299" strokeWidth="1" />
+            <path d="M0 8 C26 2, 32 -18, 24 -32 C10 -22, 4 -8, 0 8 Z" fill="#F29F18" stroke="#FFE299" strokeWidth="1" />
+            <path d="M0 8 C-34 8, -48 -8, -44 -20 C-26 -14, -12 -2, 0 8 Z" fill="#C84B2A" stroke="#FFE299" strokeWidth="0.9" />
+            <path d="M0 8 C34 8, 48 -8, 44 -20 C26 -14, 12 -2, 0 8 Z" fill="#C84B2A" stroke="#FFE299" strokeWidth="0.9" />
+            <ellipse cx="0" cy="14" rx="46" ry="5" fill="#FFE299" opacity="0.28" />
+          </g>
+          {/* Delicate floating sparkle stars */}
+          {[[54, 42], [226, 42], [140, 26], [68, 124], [212, 124]].map(([sx, sy], i) => (
+            <circle key={i} cx={sx} cy={sy} r={i === 2 ? 2.2 : 1.5} fill="#FFE299" opacity="0.9" />
+          ))}
+        </svg>
+      </div>
+    );
+  }
+
+  if (kind === 'groom') {
+    return (
+      <div className="relative h-40 w-full overflow-hidden rounded-xl border border-[#FFE299]/80 bg-gradient-to-b from-[#FFF7E6] via-[#F6E4BE] to-[#E6C584] shadow-inner">
+        <svg viewBox="0 0 280 156" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
+          {/* Carved subtle arch frame */}
+          <path d="M52 156 V66 Q140 12 228 66 V156" fill="none" stroke="#9E2D20" strokeWidth="1.2" opacity="0.35" />
+          {/* Soft golden sunburst glow behind ivory pagdi */}
+          <circle cx="140" cy="78" r="52" fill="#FFFBF0" opacity="0.72" />
+          {/* Iconic Ivory-Velvet Punjabi Groom Pagdi (matching user's reference photo!) */}
+          <g transform="translate(136, 94) scale(1.75)">
+            {/* Pleated fan crest */}
+            <path d="M-12 -14 C-14 -26, -3 -36, 12 -33 C25 -30, 31 -19, 25 -6 C16 -10, 4 -12, -12 -14 Z" fill="#F4E7CA" stroke="#C59B38" strokeWidth="1" />
+            <path d="M2 -13 L-9 -23 M3 -13 L-2 -31 M4 -13 L8 -32 M5 -13 L17 -28 M6 -12 L24 -20" stroke="#CBB183" strokeWidth="1" strokeLinecap="round" />
+            <path d="M-12 -14 C-14 -26, -3 -36, 12 -33 C25 -30, 31 -19, 25 -6" fill="none" stroke="#7A131A" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M-12 -14 C-14 -26, -3 -36, 12 -33 C25 -30, 31 -19, 25 -6" fill="none" stroke="#FFE299" strokeWidth="1.2" strokeDasharray="1.5 2" strokeLinecap="round" />
+            {/* White tri-plume kalgi feather */}
+            <path d="M1 -15 C-5 -25, -9 -32, -13 -35 C-7 -33, -1 -28, 3 -18 Z" fill="#FFFFFF" stroke="#D4C2A1" strokeWidth="0.4" />
+            <path d="M2 -15 C2 -28, 3 -39, 7 -45 C7 -36, 6 -26, 4 -16 Z" fill="#FFFFFF" stroke="#D4C2A1" strokeWidth="0.4" />
+            <path d="M4 -15 C8 -25, 13 -31, 18 -34 C13 -28, 9 -22, 6 -15 Z" fill="#FFFDF7" stroke="#D4C2A1" strokeWidth="0.4" />
+            {/* Under-wrap & crown */}
+            <path d="M-2 2 L20 -13 C23 -5, 23 2, 20 7 C12 9, 4 7, -2 2 Z" fill="#E9D8B4" stroke="#B89448" strokeWidth="0.8" />
+            <path d="M-22 2 C-24 -6, -22 -14, -14 -16 C-6 -17, 2 -14, 7 -9 L-16 8 C-20 6, -22 4, -22 2 Z" fill="#F2E4C6" stroke="#B89448" strokeWidth="0.8" />
+            {/* Diagonal velvet band with ruby & gold trim */}
+            <path d="M-22 3 C-12 2, 2 -7, 13 -16 L18 -11 C10 1, -2 9, -15 9 C-19 9, -22 7, -22 3 Z" fill="#FAF2DF" stroke="#B89448" strokeWidth="0.8" />
+            <path d="M-21 5 C-11 3, 2 -5, 14 -14" fill="none" stroke="#7A131A" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M-21 4 C-11 2, 2 -6, 13 -15" fill="none" stroke="#FFE299" strokeWidth="1.2" strokeDasharray="1.4 1.8" strokeLinecap="round" />
+            {/* Teardrop ruby Sarpech */}
+            <g transform="translate(0, -4)">
+              <path d="M0 -8 C4.5 -5, 6 0, 4.5 5 C3 8.5, 0 10.5, 0 10.5 C0 10.5, -3 8.5, -4.5 5 C-6 0, -4.5 -5, 0 -8 Z" fill="#FFE299" stroke="#6E4E16" strokeWidth="0.65" />
+              <path d="M0 -1.4 C1.8 0.2, 2 2.6, 0 4.6 C-2 2.6, -1.8 0.2, 0 -1.4 Z" fill="#9E1420" />
+              <circle cx="0" cy="12.5" r="1.2" fill="#9E1420" stroke="#FFE299" strokeWidth="0.35" />
+            </g>
+          </g>
+          {/* Decorative musical notes & dhol sparks */}
+          <text x="48" y="64" fill="#9E2D20" fontSize="16" opacity="0.65">♪</text>
+          <text x="220" y="60" fill="#9E2D20" fontSize="14" opacity="0.65">♫</text>
+          {/* Pedestal divider */}
+          <line x1="78" y1="126" x2="202" y2="126" stroke="#9E2D20" strokeWidth="1" opacity="0.45" />
+          <circle cx="140" cy="126" r="2.8" fill="#9E2D20" />
+        </svg>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative h-40 w-full overflow-hidden rounded-xl border border-[#FFE299]/80 bg-gradient-to-b from-[#2B070B] via-[#4B1018] to-[#8C261B] shadow-inner">
+      <svg viewBox="0 0 280 156" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
+        {/* Twinkling crescent moon & stars */}
+        <path d="M222 22 A12 12 0 1 0 232 42 A9.5 9.5 0 1 1 222 22 Z" fill="#FFF5DE" opacity="0.92" />
+        {[[38, 28], [76, 18], [128, 24], [176, 18], [248, 52], [44, 62]].map(([sx, sy], i) => (
+          <circle key={i} cx={sx} cy={sy} r={i % 2 === 0 ? 1.5 : 1.1} fill="#FFE299" opacity="0.85" />
+        ))}
+        {/* Palace Mandap Arch + Sacred Havan Flame */}
+        <path d="M62 156 V66 Q140 16 218 66 V156 Z" fill="#9E2D20" stroke="#FFE299" strokeWidth="1.6" />
+        <path d="M78 156 V72 Q140 30 202 72 V156 Z" fill="#3B0910" stroke="#FFE299" strokeWidth="1" />
+        {/* Fairy light festoon inside arch */}
+        <path d="M78 72 Q140 94 202 72" fill="none" stroke="#FFE299" strokeWidth="0.9" opacity="0.8" />
+        {[98, 118, 140, 162, 182].map((bx, i) => (
+          <circle key={bx} cx={bx} cy={78 + (i === 2 ? 5 : i === 1 || i === 3 ? 3 : 0)} r="2.2" fill="#FFF7D6" />
+        ))}
+        {/* Sacred glowing Havan Kund + flame */}
+        <ellipse cx="140" cy="134" rx="34" ry="8" fill="#C84B2A" stroke="#FFE299" strokeWidth="1" />
+        <motion.path
+          d="M140 92 Q154 112 148 128 Q140 134 132 128 Q126 112 140 92 Z"
+          fill="#F29F18"
+          animate={{ scaleY: [1, 1.14, 0.96, 1] }}
+          transition={{ duration: 0.9, repeat: Infinity }}
+          style={{ originX: '140px', originY: '130px' }}
+        />
+        <path d="M140 104 Q147 115 144 127 Q140 130 136 127 Q133 115 140 104 Z" fill="#FFF7D6" />
+        {/* Flanking glowing diyas */}
+        {[42, 238].map((dx) => (
+          <g key={dx}>
+            <circle cx={dx} cy="132" r="9" fill="#FFE299" opacity="0.24" />
+            <ellipse cx={dx} cy="136" rx="8" ry="3.2" fill="#D49A2E" stroke="#FFE299" strokeWidth="0.7" />
+            <circle cx={dx} cy="131" r="2.4" fill="#FFF7D6" />
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+/**
  * Heirloom Deck Card Crest Illustrations.
  */
 export function DeckCrest({ kind = 'bride', color = '#9B2D16' }) {
