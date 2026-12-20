@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    background: #4B1018;
+    color: #FFF5DE;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    overflow-x: clip;
+    background: #4B1018;
+    color: #FFF5DE;
+  }
+
+  :where(a, button, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #FFE299;
+    outline-offset: 3px;
+  }
+}
+
+.font-yatra { font-family: 'Yatra One', Georgia, serif; }
+.font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-hindi { font-family: 'Noto Serif Devanagari', serif; }
+
+/* Signature Maharaja Patrika Terracotta Vermilion brocade */
+.bg-patrika {
+  background-color: #C84B2A;
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(255, 226, 153, 0.25) 0%, transparent 56%),
+    radial-gradient(circle at 50% 92%, rgba(75, 16, 24, 0.35) 0%, transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 2 L46 24 L24 46 L2 24 Z' fill='none' stroke='%23FFE299' stroke-opacity='0.12' stroke-width='0.9'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23FFE299' fill-opacity='0.15'/%3E%3C/svg%3E");
+}
+
+.bg-wine-band {
+  background-color: #4B1018;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 226, 153, 0.14) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4 L34 22 L52 28 L34 34 L28 52 L22 34 L4 28 L22 22 Z' fill='none' stroke='%23FFE299' stroke-opacity='0.09' stroke-width='0.8'/%3E%3C/svg%3E");
+}
+
+.bg-cream-band {
+  background-color: #FAF0DC;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(200, 75, 42, 0.08) 0%, transparent 48%),
+    radial-gradient(circle at 82% 88%, rgba(197, 155, 56, 0.12) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52'%3E%3Cpath d='M26 6 L30 22 L46 26 L30 30 L26 46 L22 30 L6 26 L22 22 Z' fill='none' stroke='%23C59B38' stroke-opacity='0.14' stroke-width='0.7'/%3E%3C/svg%3E");
+}
+
+/* Signature Phulkari repeating diamond ribbon */
+.phulkari-bar {
+  height: 18px;
+  width: 100%;
+  background-color: #FFE299;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='18' viewBox='0 0 32 18'%3E%3Cpath d='M0 9 L8 0 L16 9 L8 18 Z' fill='%239B2D16'/%3E%3Cpath d='M16 9 L24 0 L32 9 L24 18 Z' fill='%234B1018'/%3E%3Ccircle cx='8' cy='9' r='2' fill='%23FFE299'/%3E%3Ccircle cx='24' cy='9' r='2' fill='%23FFE299'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  box-shadow: inset 0 1px 0 rgba(75, 16, 24, 0.35), inset 0 -1px 0 rgba(75, 16, 24, 0.35);
+}
+
+/* Double-ruled Jaipur Arch Frame */
+.arch-patrika {
+  border: 1.5px solid #FFE299;
+  background: linear-gradient(180deg, rgba(142, 36, 16, 0.56) 0%, rgba(75, 16, 24, 0.86) 100%);
+  box-shadow:
+    inset 0 0 0 5px rgba(200, 75, 42, 0.32),
+    inset 0 0 0 6.5px rgba(255, 226, 153, 0.45),
+    0 24px 60px -20px rgba(0, 0, 0, 0.5);
+}
+
+.arch-patrika-cream {
+  border: 1.5px solid #C59B38;
+  background: linear-gradient(180deg, #FFFBF0 0%, #FFF3D6 100%);
+  box-shadow:
+    inset 0 0 0 5px rgba(255, 245, 222, 0.85),
+    inset 0 0 0 6.5px rgba(200, 75, 42, 0.28),
+    0 22px 50px -20px rgba(75, 16, 24, 0.28);
+}
+
+/* Gold metallic foil sheen */
+@keyframes patrika-foil-sweep {
+  0% { transform: translateX(-130%) skewX(-20deg); }
+  55%, 100% { transform: translateX(230%) skewX(-20deg); }
+}
+
+.foil-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 250, 224, 0.55) 50%, transparent 100%);
+  animation: patrika-foil-sweep 4.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Ambient firefly float for starlit venue & hero night mode */
+@keyframes patrika-firefly {
+  0%, 100% { transform: translate(0, 0) scale(0.75); opacity: 0.25; }
+  35% { transform: translate(var(--fx, 10px), -14px) scale(1.15); opacity: 0.95; }
+  70% { transform: translate(calc(var(--fx, 10px) * -0.7), -26px) scale(0.85); opacity: 0.45; }
+}
+
+.patrika-firefly {
+  animation: patrika-firefly var(--fdur, 6s) ease-in-out var(--fdelay, 0s) infinite;
+}
+
+/* Soft diya flame flicker */
+@keyframes patrika-flicker {
+  0%, 100% { transform: scaleY(1) rotate(-1.5deg); }
+  25% { transform: scaleY(1.08) rotate(2deg); }
+  50% { transform: scaleY(0.95) rotate(-2deg); }
+  75% { transform: scaleY(1.1) rotate(1deg); }
+}
+
+.diya-flame {
+  animation: patrika-flicker 1.35s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* Subtle brass bell swing */
+@keyframes patrika-bell-swing {
+  0% { transform: rotate(0); }
+  18% { transform: rotate(18deg); }
+  38% { transform: rotate(-14deg); }
+  58% { transform: rotate(10deg); }
+  78% { transform: rotate(-5deg); }
+  100% { transform: rotate(0); }
+}
+
+.bell-swinging {
+  animation: patrika-bell-swing 0.9s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  transform-origin: top center;
+}
+
+/* Music equalizer bars */
+@keyframes patrika-eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  animation: patrika-eq 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* Gentle floating marigold & jasmine petals */
+@keyframes patrika-petal {
+  0% { transform: translateY(-8vh) translateX(0) rotate(0deg); opacity: 0; }
+  14% { opacity: 0.72; }
+  86% { opacity: 0.58; }
+  100% { transform: translateY(108vh) translateX(var(--dx, 22px)) rotate(320deg); opacity: 0; }
+}
+
+.patrika-petal {
+  animation: patrika-petal var(--dur, 14s) linear var(--delay, 0s) infinite;
+}
+
+/* Subtle desktop background mandala spin */
+@keyframes patrika-slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin-slow {
+  animation: patrika-slow-spin 120s linear infinite;
+}
+
+/* Primary butter-gold CTA */
+.btn-patrika-gold {
+  background: linear-gradient(180deg, #FFEAA8 0%, #F2C45A 100%);
+  color: #4B1018;
+  font-weight: 700;
+  border: 1px solid #FFF5DE;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-patrika-gold:hover {
+  box-shadow: 0 10px 24px -6px rgba(242, 196, 90, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.btn-patrika-gold:active {
+  transform: scale(0.96);
+}
+
+.btn-patrika-outline {
+  border: 1.5px solid rgba(255, 226, 153, 0.78);
+  color: #FFF5DE;
+  background: rgba(75, 16, 24, 0.5);
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.btn-patrika-outline:hover {
+  background: rgba(255, 226, 153, 0.16);
+}
+
+.btn-patrika-outline:active {
+  transform: scale(0.96);
+}
+
+/* Deckle paper edge mask for photo strip */
+.deckle-bottom {
+  background:
+    linear-gradient(-45deg, transparent 5px, #FFFBF0 0) right,
+    linear-gradient(45deg, transparent 5px, #FFFBF0 0) left;
+  background-repeat: repeat-x;
+  background-size: 10px 10px;
+}
+
+/* Keep legacy class clean for HostLinkMaker */
+.rajbari-frame {
+  border: 1px solid rgba(255, 226, 153, 0.5);
+  background: #FFF5DE;
+  color: #4B1018;
+}
